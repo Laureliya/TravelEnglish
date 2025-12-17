@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский для путешествий - Курс для детей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a1929;
+            --darker-bg: #071423;
+            --accent-teal: #2dd4bf;
+            --accent-orange: #fb923c;
+            --accent-gold: #fbbf24;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --shadow-glow: 0 0 15px rgba(45, 212, 191, 0.3);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(10, 25, 41, 0.95), rgba(10, 25, 41, 0.8));
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--accent-teal);
+            font-size: 28px;
+            text-shadow: var(--shadow-glow);
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(10, 25, 41, 0.9), rgba(10, 25, 41, 0.95)), 
+                        radial-gradient(circle at 20% 50%, rgba(45, 212, 191, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(251, 146, 60, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-teal), 
+                var(--accent-orange), 
+                transparent);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.5);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .course-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-highlight {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: var(--accent-teal);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: 1px solid rgba(45, 212, 191, 0.1);
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), var(--shadow-glow);
+            border-color: rgba(45, 212, 191, 0.3);
+        }
+        
+        /* For Whom Section */
+        .for-whom-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .group-card {
+            text-align: center;
+        }
+        
+        .group-icon {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        .group-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+        
+        /* Program Section */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .program-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .program-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .program-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .program-description {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .program-outcome {
+            padding: 12px 15px;
+            background: rgba(45, 212, 191, 0.1);
+            border-left: 4px solid var(--accent-teal);
+            border-radius: 0 5px 5px 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Features Section */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        /* Requirements & Schedule */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-teal);
+        }
+        
+        /* Pricing Section */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .pricing-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+            border-radius: 15px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 20px 0;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background: radial-gradient(circle at center, rgba(45, 212, 191, 0.1) 0%, transparent 70%);
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-teal), 
+                var(--accent-orange), 
+                var(--accent-gold),
+                transparent);
+        }
+        
+        .cta-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .enroll-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(45, 212, 191, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .enroll-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-teal));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .enroll-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(45, 212, 191, 0.5);
+        }
+        
+        .enroll-button:hover::before {
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 50px 0 30px;
+            border-top: 1px solid rgba(45, 212, 191, 0.2);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-contact {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-teal);
+        }
+        
+        .footer-text {
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .course-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--accent-teal);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .course-title {
+                font-size: 2.3rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .enroll-button {
+                padding: 18px 40px;
+                font-size: 1.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+        
+        /* React Components Simulation */
+        .react-app {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Airport-themed elements */
+        .airport-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .runway-light {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-teal);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 3px var(--accent-teal);
+            animation: twinkle 2s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .plane-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--accent-orange);
+            animation: fly 20s linear infinite;
+        }
+        
+        @keyframes fly {
+            0% { transform: translateX(-100px) translateY(100px); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(-100px); }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100%;
+            background: var(--darker-bg);
+            z-index: 2000;
+            padding: 30px;
+            transition: var(--transition);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            border-left: 1px solid rgba(45, 212, 191, 0.2);
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .close-menu {
+            background: none;
+            border: none;
+            color: var(--accent-teal);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .mobile-nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .mobile-nav-links a:hover {
+            color: var(--accent-teal);
+            padding-left: 10px;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="react-app">
+        <!-- Header Component -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <div class="logo-text">English Travels</div>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <nav class="nav-links">
+                        <a href="#about">О курсе</a>
+                        <a href="#for-whom">Для кого</a>
+                        <a href="#program">Программа</a>
+                        <a href="#features">Особенности</a>
+                        <a href="#pricing">Стоимость</a>
+                    </nav>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Mobile Menu -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div class="logo-text">English Travels</div>
+                </div>
+                <button class="close-menu" id="closeMenuBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="#about">О курсе</a>
+                <a href="#for-whom">Для кого</a>
+                <a href="#program">Программа</a>
+                <a href="#features">Особенности</a>
+                <a href="#pricing">Стоимость</a>
+                <a href="#enroll" class="enroll-button" style="margin-top: 20px; text-align: center;">Записаться на курс</a>
+            </nav>
+        </div>
+        
+        <!-- Airport-themed background elements -->
+        <div class="airport-elements" id="airportElements">
+            <!-- Runway lights and plane will be added by JS -->
+        </div>
+        
+        <!-- Hero Component -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="course-title">Курс «Английский для путешествий»</h1>
+                    <p class="hero-subtitle">
+                        Мечтаете свободно общаться за границей — от заказа кофе до поиска утраченного чемодана? 
+                        Этот курс научит вашего ребёнка реальному разговорному английскому, который пригодится в отпуске, поездках и будущих путешествиях!
+                    </p>
+                    <a href="#enroll" class="enroll-button">Записаться на курс</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- For Whom Component -->
+        <section id="for-whom">
+            <div class="container">
+                <h2 class="section-title">Для кого курс</h2>
+                <div class="for-whom-container">
+                    <div class="card group-card">
+                        <div class="group-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="group-title">Первая группа</h3>
+                        <p class="group-description">4–5 класс</p>
+                        <p class="group-info">Идеальный старт для знакомства с английским через путешествия и игры</p>
+                    </div>
+                    
+                    <div class="card group-card">
+                        <div class="group-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3 class="group-title">Вторая группа</h3>
+                        <p class="group-description">6–8 класс</p>
+                        <p class="group-info">Углубленное изучение для тех, кто хочет уверенно общаться в путешествиях</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Program Component -->
+        <section id="program" style="background-color: rgba(7, 20, 35, 0.7);">
+            <div class="container">
+                <h2 class="section-title">Программа курса</h2>
+                <div class="program-grid">
+                    <!-- Program items will be dynamically added -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Component -->
+        <section id="features">
+            <div class="container">
+                <h2 class="section-title">Почему этот курс особенный?</h2>
+                <div class="features-container">
+                    <div class="card feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Акцент на практическую речь</h3>
+                        <p>Живая речь, а не грамматика ради грамматики. Все ситуации — из реальной жизни путешественника.</p>
+                    </div>
+                    
+                    <div class="card feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Интерактивные задания</h3>
+                        <p>Ролевые игры, аудиоситуации, мини-квесты делают обучение увлекательным и эффективным.</p>
+                    </div>
+                    
+                    <div class="card feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Результат: уровень A2–B1</h3>
+                        <p>Ребёнок выходит на уровень <strong>Pre-Intermediate</strong> за курс, достаточный для общения в путешествиях.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Requirements & Schedule Component -->
+        <section id="requirements" style="background-color: rgba(7, 20, 35, 0.7);">
+            <div class="container">
+                <div class="info-cards">
+                    <div class="card info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-laptop-house"></i>
+                        </div>
+                        <h3>Что потребуется</h3>
+                        <p>• Стационарный компьютер или ноутбук с наушниками и микрофоном</p>
+                        <p>• Стабильный интернет и Zoom</p>
+                    </div>
+                    
+                    <div class="card info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Расписание</h3>
+                        <p><strong>Четверг, 15:00 (МСК)</strong> — группа 4–5 класс</p>
+                        <p><strong>Пятница, 15:30 (МСК)</strong> — группа 6–8 класс</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing Component -->
+        <section id="pricing">
+            <div class="container">
+                <h2 class="section-title">Стоимость</h2>
+                <div class="pricing-container">
+                    <div class="pricing-card card">
+                        <h3>Полный курс</h3>
+                        <p>10 уроков с полным погружением</p>
+                        <div class="price">12 000 ₽</div>
+                        <p>Экономия 1 000 рублей по сравнению с разовыми занятиями</p>
+                    </div>
+                    
+                    <div class="pricing-card card">
+                        <h3>Абонемент</h3>
+                        <p>Платите за каждое занятие отдельно</p>
+                        <div class="price">1 300 ₽</div>
+                        <p>За урок. Подходит для тех, кто хочет попробовать перед покупкой полного курса</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Component -->
+        <section class="cta-section" id="enroll">
+            <div class="container">
+                <h2 class="cta-title">Набор открыт!</h2>
+                <p class="cta-subtitle">
+                    Группы маленькие — максимум 6 детей, чтобы каждый получил внимание. 
+                    Места ограничены! Запишитесь сейчас — и следующее путешествие станет первым, 
+                    где ваш ребёнок заговорит по-английски без страха!
+                </p>
+                <a href="#enroll-form" class="enroll-button">Записаться на курс</a>
+            </div>
+        </section>
+        
+        <!-- Footer Component -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-plane-departure"></i>
+                            </div>
+                            <div class="logo-text">English Travels</div>
+                        </div>
+                        <p class="footer-text">Курс английского языка для детей, который открывает мир путешествий через живое общение.</p>
+                    </div>
+                    
+                    <div class="footer-info">
+                        <h3 class="footer-title">Контакты</h3>
+                        <p class="footer-text"><i class="fas fa-envelope" style="margin-right: 10px; color: var(--accent-teal);"></i> english.travels@course.com</p>
+                        <p class="footer-text"><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent-teal);"></i> +7 (XXX) XXX-XX-XX</p>
+                    </div>
+                    
+                    <div class="footer-contact">
+                        <h3 class="footer-title">Запись на курс</h3>
+                        <p class="footer-text">Для записи на курс нажмите кнопку ниже или свяжитесь с нами по указанным контактам.</p>
+                        <a href="#enroll-form" class="enroll-button" style="display: inline-block; margin-top: 15px; padding: 15px 30px; font-size: 1.1rem;">Записаться на курс</a>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2023 Курс «Английский для путешествий». Все права защищены.
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Enrollment Form Modal -->
+        <div class="modal" id="enrollModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 3000; align-items: center; justify-content: center;">
+            <div class="modal-content" style="background: var(--card-bg); padding: 40px; border-radius: 15px; max-width: 500px; width: 90%; position: relative;">
+                <button id="closeModal" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--accent-teal); font-size: 1.5rem; cursor: pointer;">×</button>
+                <h2 style="margin-bottom: 20px; color: var(--accent-teal);">Запись на курс</h2>
+                <form id="enrollForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-light);">Имя родителя</label>
+                        <input type="text" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(45, 212, 191, 0.3); background: rgba(15, 23, 42, 0.8); color: white; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-light);">Имя ребёнка</label>
+                        <input type="text" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(45, 212, 191, 0.3); background: rgba(15, 23, 42, 0.8); color: white; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-light);">Email</label>
+                        <input type="email" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(45, 212, 191, 0.3); background: rgba(15, 23, 42, 0.8); color: white; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-light);">Выберите группу</label>
+                        <select required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(45, 212, 191, 0.3); background: rgba(15, 23, 42, 0.8); color: white; font-size: 1rem;">
+                            <option value="">-- Выберите группу --</option>
+                            <option value="4-5">4-5 класс (Четверг, 15:00 МСК)</option>
+                            <option value="6-8">6-8 класс (Пятница, 15:30 МСК)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="enroll-button" style="width: 100%; padding: 15px; font-size: 1.1rem;">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Program data for dynamic rendering
+        const programData = [
+            {
+                number: "1",
+                title: "Аэропорт без стресса",
+                description: "Регистрация, паспортный контроль, вопросы на таможне — всё на английском.",
+                outcome: "Уверенность уже в первые часы за границей."
+            },
+            {
+                number: "2",
+                title: "В отеле: заселение и помощь",
+                description: "Как попросить сменить номер, вызвать уборку или спросить про Wi-Fi.",
+                outcome: "Практика вежливых фраз и повседневной лексики."
+            },
+            {
+                number: "3",
+                title: "Кафе и рестораны",
+                description: "Заказ еды, вопросы про аллергены, счёт и чаевые.",
+                outcome: "Развитие гастрономического словаря и уверенности в общении."
+            },
+            {
+                number: "4",
+                title: "На улице: ориентирование и просьбы",
+                description: "Как спросить дорогу, вызвать такси или найти аптеку.",
+                outcome: "Понимание устной речи и произношения в реальных ситуациях."
+            },
+            {
+                number: "5",
+                title: "Экстренные случаи",
+                description: "Потеря вещей, болезнь, помощь полиции — всё это на английском.",
+                outcome: "Важные фразы, которые могут спасти отпуск."
+            },
+            {
+                number: "6-8",
+                title: "Туризм и развлечения",
+                description: "Покупка билетов, экскурсии, общение с гидами, музеи и парки.",
+                outcome: "Погружение в культурный контекст через язык."
+            },
+            {
+                number: "9",
+                title: "Дружба в путешествиях",
+                description: "Как познакомиться с другими детьми или подростками за границей.",
+                outcome: "Игровая практика диалогов и неформального общения."
+            },
+            {
+                number: "10",
+                title: "Дипломный проект: «Мой идеальный отпуск»",
+                description: "Ребёнок планирует воображаемое путешествие и представляет его на английском.",
+                outcome: "Развитие связной речи и творческого самовыражения."
+            }
+        ];
+        
+        // React-like component rendering
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render program items
+            const programGrid = document.querySelector('.program-grid');
+            programData.forEach(item => {
+                const programItem = document.createElement('div');
+                programItem.className = 'card program-item';
+                programItem.innerHTML = `
+                    <div class="program-number">${item.number} <i class="fas fa-route" style="color: var(--accent-orange);"></i></div>
+                    <h3 class="program-title">${item.title}</h3>
+                    <p class="program-description">${item.description}</p>
+                    <div class="program-outcome">${item.outcome}</div>
+                `;
+                programGrid.appendChild(programItem);
+            });
+            
+            // Create airport background elements
+            const airportElements = document.getElementById('airportElements');
+            
+            // Add runway lights
+            for (let i = 0; i < 30; i++) {
+                const light = document.createElement('div');
+                light.className = 'runway-light';
+                light.style.left = `${Math.random() * 100}%`;
+                light.style.top = `${Math.random() * 100}%`;
+                light.style.animationDelay = `${Math.random() * 2}s`;
+                airportElements.appendChild(light);
+            }
+            
+            // Add plane
+            const plane = document.createElement('div');
+            plane.className = 'plane-icon';
+            plane.innerHTML = '<i class="fas fa-plane"></i>';
+            plane.style.top = `${30 + Math.random() * 40}%`;
+            plane.style.animationDuration = `${15 + Math.random() * 20}s`;
+            airportElements.appendChild(plane);
+            
+            // Mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                menuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            menuOverlay.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // Modal functionality
+            const enrollButtons = document.querySelectorAll('.enroll-button');
+            const modal = document.getElementById('enrollModal');
+            const closeModal = document.getElementById('closeModal');
+            const enrollForm = document.getElementById('enrollForm');
+            
+            enrollButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (button.getAttribute('href') === '#enroll-form') {
+                        e.preventDefault();
+                        modal.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            });
+            
+            enrollForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время для подтверждения записи.');
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+                enrollForm.reset();
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#enroll-form') return;
+                    
+                    e.preventDefault();
+                    
+                    if (href === '#') return;
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu.classList.contains('active')) {
+                            mobileMenu.classList.remove('active');
+                            menuOverlay.classList.remove('active');
+                            document.body.style.overflow = '';
+                        }
+                    }
+                });
+            });
+            
+            // Add scroll effect to header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+                } else {
+                    header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                    header.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
